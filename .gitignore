@@ -26,8 +26,8 @@ dist-ssr
 .env.production.local
 
 # Local-only notes and docs (not needed to build or run the site)
-/README.md
 /README.en.md
+/README.upstream.md
 /DESIGN*.md
 
 # Editor directories and files
