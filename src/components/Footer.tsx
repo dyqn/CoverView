@@ -45,11 +45,11 @@ function Footer() {
             </Link>
             <a
               className="text-body-md text-body transition-colors duration-150 hover:text-ink"
-              href="https://dsxdh.com"
+              href="https://dyqn.com"
               rel="noreferrer"
               target="_blank"
             >
-              大师兄导航
+              多元青年
             </a>
           </div>
         </div>

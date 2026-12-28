@@ -66,7 +66,7 @@ export default {
       },
       {
         q: 'Want to support/sponsor the project?',
-        a: 'If CoverView adds value in your life and you wish to support this project, you can sponsor me with <a class="font-semibold text-link underline underline-offset-4" href="https://dsxdh.com" rel="noreferrer" target="_blank">WeChat</a>/<a class="font-semibold text-link underline underline-offset-4" href="https://dsxdh.com" rel="noreferrer" target="_blank">Alipay</a>',
+        a: 'If CoverView adds value in your life and you wish to support this project, you can sponsor me with <a class="font-semibold text-link underline underline-offset-4" href="https://dyqn.com" rel="noreferrer" target="_blank">WeChat</a>/<a class="font-semibold text-link underline underline-offset-4" href="https://dyqn.com" rel="noreferrer" target="_blank">Alipay</a>',
       },
     ],
     tips: {
