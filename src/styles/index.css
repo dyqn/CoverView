@@ -1,0 +1,11 @@
+/* Import all css files here */
+@import url('./basic.css');
+@import url('./coverImage.css');
+@import url('./randomTheme.css');
+@import url('./pattern.css');
+
+/* Tailwind */
+@import 'tailwindcss';
+/* Must be a plain import: Tailwind has to see @theme / @utility itself. */
+@import './vercel.css';
+@config '../../tailwind.config.mjs';

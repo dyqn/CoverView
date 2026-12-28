@@ -1,0 +1,230 @@
+/* Vercel / Geist design tokens — see DESIGN-vercel.md
+ *
+ * Names follow the design file's front-matter keys, with three deliberate
+ * departures, all of them to protect the images users export:
+ *   1. The radius scale is NOT registered as `sm` / `md` / `lg`: the cover themes
+ *      use Tailwind's own `rounded-sm|md|xl`, and redefining those variables would
+ *      change the downloaded covers. So rounded.sm 6px -> `rounded-control`,
+ *      rounded.md 12px -> `rounded-card`, rounded.lg 16px -> `rounded-panel`,
+ *      rounded.pill 100px -> `rounded-pill`. `rounded.full` stays Tailwind's
+ *      built-in `rounded-full` (9999px).
+ *   2. The mono family is `font-code`, not `font-mono`: `font-mono` is one of the
+ *      font choices offered inside the cover editor, so overriding it would
+ *      rewrite user output.
+ *   3. Buttons are 10px roomier on each side than the design file's `0px 14px`
+ *      / `0px 6px`, at the user's request.
+ *
+ * Note: the mesh gradient is the system's only decoration, so the chromatic stops
+ * below are reachable through `hero-band` only — never as a chrome fill.
+ */
+
+@theme {
+  /* colors — the ink / canvas / hairline trio, plus blue for links and focus only */
+  --color-primary: #171717;
+  --color-on-primary: #ffffff;
+  --color-ink: #171717;
+  /* The design file documents no hover states; ink buttons read as pressed by
+     going to full black, which is the only place #000 may appear. */
+  --color-ink-deep: #000000;
+  --color-body: #4d4d4d;
+  --color-mute: #8f8f8f;
+  --color-faint: #a1a1a1;
+  --color-hairline: #ebebeb;
+  --color-hairline-soft: #f2f2f2;
+  --color-canvas: #fafafa;
+  --color-elevated: #ffffff;
+  --color-link: #0070f3;
+  --color-link-deep: #0761d1;
+  --color-link-soft: #d3e5ff;
+  --color-error: #ee0000;
+  --color-warning: #f5a623;
+
+  /* the gradient family — decoration, not chrome */
+  --color-violet: #7928ca;
+  --color-cyan: #50e3c2;
+  --color-pink: #ff0080;
+  --color-magenta: #eb367f;
+  --color-grad-develop-a: #007cf0;
+  --color-grad-develop-b: #00dfd8;
+  --color-grad-preview-a: #7928ca;
+  --color-grad-preview-b: #ff0080;
+  --color-grad-ship-a: #ff4d4d;
+  --color-grad-ship-b: #f9cb28;
+
+  /* rounded */
+  --radius-control: 6px;
+  --radius-card: 12px;
+  --radius-panel: 16px;
+  --radius-pill: 100px;
+
+  /* typography — 600 headings / 500 labels / 400 body, negative tracking on display */
+  --text-display-xl: 48px;
+  --text-display-xl--line-height: 48px;
+  --text-display-xl--font-weight: 600;
+  --text-display-xl--letter-spacing: -2.4px;
+  --text-heading-lg: 32px;
+  --text-heading-lg--line-height: 40px;
+  --text-heading-lg--font-weight: 600;
+  --text-heading-lg--letter-spacing: -1.28px;
+  --text-heading-md: 20px;
+  --text-heading-md--line-height: 28px;
+  --text-heading-md--font-weight: 600;
+  --text-heading-md--letter-spacing: -0.4px;
+  --text-label-sm: 14px;
+  --text-label-sm--line-height: 20px;
+  --text-label-sm--font-weight: 500;
+  --text-label-sm--letter-spacing: -0.28px;
+  --text-mono-eyebrow: 12px;
+  --text-mono-eyebrow--line-height: 16px;
+  --text-mono-eyebrow--font-weight: 500;
+  --text-body-lg: 16px;
+  --text-body-lg--line-height: 24px;
+  --text-body-lg--font-weight: 400;
+  --text-body-md: 14px;
+  --text-body-md--line-height: 20px;
+  --text-body-md--font-weight: 400;
+  --text-body-sm: 12px;
+  --text-body-sm--line-height: 16px;
+  --text-body-sm--font-weight: 400;
+  --text-button-lg: 16px;
+  --text-button-lg--line-height: 20px;
+  --text-button-lg--font-weight: 500;
+  --text-button-md: 14px;
+  --text-button-md--line-height: 20px;
+  --text-button-md--font-weight: 500;
+  --text-code: 14px;
+  --text-code--line-height: 20px;
+  --text-code--font-weight: 400;
+
+  /* Geist, with the design file's sanctioned substitutes */
+  --font-brand: 'Geist', 'Inter', -apple-system, 'Helvetica Neue', Arial, 'Noto Sans SC', sans-serif;
+  --font-code: 'Geist Mono', 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  --default-font-family: var(--font-brand);
+}
+
+@layer base {
+  /* the near-white sheet every surface sits on */
+  body {
+    background-color: var(--color-canvas);
+  }
+
+  /* The ladder is ink -> body -> mute -> faint; emphasis comes from stepping it,
+     not from a second hue. */
+  b,
+  strong {
+    color: var(--color-ink);
+    font-weight: 600;
+  }
+}
+
+/* Marketing CTAs: the black / white pill. Height is fixed so the label keeps the
+ * line-height-driven rhythm the design file describes. */
+@utility button-pill {
+  display: inline-flex;
+  height: 44px;
+  padding: 0 24px;
+  border-radius: var(--radius-pill);
+  font-size: var(--text-button-lg);
+  line-height: 20px;
+  font-weight: 500;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  transition: background-color 150ms ease-out, color 150ms ease-out, border-color 150ms ease-out;
+}
+
+/* Nav + in-app controls: the tight 6px square. Keeping the two shapes apart is
+ * what tells you which surface you are on. */
+@utility button-sm {
+  display: inline-flex;
+  height: 36px;
+  padding: 0 20px;
+  border-radius: var(--radius-control);
+  font-size: var(--text-button-md);
+  line-height: 20px;
+  font-weight: 500;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  transition: background-color 150ms ease-out, color 150ms ease-out, border-color 150ms ease-out;
+}
+
+/* text-input: white on canvas, defined by a 1px hairline before any shadow. */
+@utility text-input {
+  padding: 8px 12px;
+  border-radius: var(--radius-control);
+  border: 1px solid var(--color-hairline);
+  background-color: var(--color-elevated);
+  color: var(--color-ink);
+  font-size: var(--text-body-md);
+  line-height: 20px;
+  font-weight: 400;
+  outline: none;
+  caret-color: var(--color-link);
+  transition: border-color 150ms ease-out, box-shadow 150ms ease-out;
+
+  &::placeholder {
+    color: var(--color-faint);
+  }
+}
+
+/* Blue is the focus signal — the one place chrome may use the accent. */
+@utility text-input-focus {
+  border-color: var(--color-link);
+  box-shadow: 0 0 0 3px var(--color-link-soft);
+}
+
+@utility field-label {
+  display: block;
+  margin-bottom: 8px;
+  font-size: var(--text-label-sm);
+  line-height: 20px;
+  letter-spacing: -0.28px;
+  font-weight: 500;
+  color: var(--color-ink);
+}
+
+/* nav-link: body-grey, full-radius hit area, transparent at rest. */
+@utility nav-link {
+  padding: 8px 12px;
+  border-radius: 9999px;
+  color: var(--color-body);
+  font-size: var(--text-body-md);
+  line-height: 20px;
+  transition: color 150ms ease-out, background-color 150ms ease-out;
+}
+
+/* feature-card: white tile, hairline border, whisper shadow (level 1).
+ * Padding is left to the markup so no utility fights another over it. */
+@utility feature-card {
+  border-radius: var(--radius-card);
+  border: 1px solid var(--color-hairline);
+  background-color: var(--color-elevated);
+  box-shadow: 0 1px 1px rgba(0, 0, 0, 0.04);
+  transition: border-color 150ms ease-out, box-shadow 150ms ease-out;
+}
+
+/* hero-band: the mesh gradient is the brand's entire decorative system, so it
+ * lives in one place and is blurred out behind the headline. */
+@utility hero-band {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background-color: var(--color-canvas);
+
+  &::before {
+    content: '';
+    position: absolute;
+    inset: -30% -20% auto -20%;
+    z-index: -1;
+    height: 70%;
+    opacity: 0.34;
+    filter: blur(70px) saturate(115%);
+    background-image:
+      radial-gradient(closest-side at 12% 40%, var(--color-grad-develop-a), transparent 75%),
+      radial-gradient(closest-side at 32% 18%, var(--color-grad-develop-b), transparent 75%),
+      radial-gradient(closest-side at 52% 46%, var(--color-violet), transparent 75%),
+      radial-gradient(closest-side at 72% 20%, var(--color-pink), transparent 75%),
+      radial-gradient(closest-side at 90% 48%, var(--color-grad-ship-b), transparent 75%);
+  }
+}

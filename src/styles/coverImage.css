@@ -1,0 +1,118 @@
+.coverview-preview-container {
+  aspect-ratio: var(--cv-platform-x) / var(--cv-platform-y);
+  width: var(--cv-width);
+  height: auto;
+}
+
+.hashnode {
+  --cv-platform-x: 960;
+  --cv-platform-y: 504;
+  --cv-width: 800px;
+}
+
+.dev,
+.hugo-fixit  {
+  --cv-platform-x: 1000;
+  --cv-platform-y: 420;
+  --cv-width: 860px;
+}
+
+.juejin {
+  --cv-platform-x: 1303;
+  --cv-platform-y: 734;
+  --cv-width: 651.5px;
+}
+
+/* cover sizes the Chinese platforms actually show */
+.wechat {
+  --cv-platform-x: 900;
+  --cv-platform-y: 383;
+  --cv-width: 860px;
+}
+
+.xiaohongshu {
+  --cv-platform-x: 1080;
+  --cv-platform-y: 1440;
+  --cv-width: 420px;
+}
+
+.douyin {
+  --cv-platform-x: 1080;
+  --cv-platform-y: 1920;
+  --cv-width: 315px;
+}
+
+.bilibili {
+  --cv-platform-x: 1146;
+  --cv-platform-y: 717;
+  --cv-width: 800px;
+}
+
+/* frequently used sizes */
+.size-16\:9 {
+  --cv-platform-x: 16;
+  --cv-platform-y: 9;
+  --cv-width: 800px;
+}
+
+.size-5\:4 {
+  --cv-platform-x: 5;
+  --cv-platform-y: 4;
+  --cv-width: 640px;
+}
+
+.size-7\:5 {
+  --cv-platform-x: 7;
+  --cv-platform-y: 5;
+  --cv-width: 700px;
+}
+
+.size-4\:3 {
+  --cv-platform-x: 4;
+  --cv-platform-y: 3;
+  --cv-width: 640px;
+}
+
+.size-5\:3 {
+  --cv-platform-x: 5;
+  --cv-platform-y: 3;
+  --cv-width: 640px;
+}
+
+.size-3\:2 {
+  --cv-platform-x: 3;
+  --cv-platform-y: 2;
+  --cv-width: 640px;
+}
+
+.size-2\:1 {
+  --cv-platform-x: 2;
+  --cv-platform-y: 1;
+  --cv-width: 800px;
+}
+
+.size-1\:1 {
+  --cv-platform-x: 1;
+  --cv-platform-y: 1;
+  --cv-width: 640px;
+}
+
+/* portrait sizes used by the 小红书 / 抖音 covers */
+.size-3\:4 {
+  --cv-platform-x: 3;
+  --cv-platform-y: 4;
+  --cv-width: 420px;
+}
+
+.size-9\:16 {
+  --cv-platform-x: 9;
+  --cv-platform-y: 16;
+  --cv-width: 315px;
+}
+
+/* md */
+@media (min-width: 768px) {
+  .coverview-preview-container {
+    width: min(100%, var(--cv-width));
+  }
+}
