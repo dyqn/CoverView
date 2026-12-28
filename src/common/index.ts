@@ -29,7 +29,7 @@ export const defaultSettings: ThemeConfig = {
   font: 'font-sans',
   theme: 'background',
   customIcon: '',
-  platform: 'hashnode',
+  platform: 'size-16:9',
   customPlatformWidth: 1024,
   customPlatformHeight: 576,
 }
@@ -110,19 +110,19 @@ export const platformOptions: { label: string, value: string }[] = [
   { label: '9:16', value: 'size-9:16' },
 ]
 
-export const themeOptions: { name: ThemeType, src: string, platform?: string }[] = [
-  { name: 'background', src: theme7 },
-  { name: 'basic', src: theme1 },
-  { name: 'modern', src: theme2 },
-  { name: 'stylish', src: theme3 },
-  { name: 'outline', src: theme5 },
-  { name: 'preview', src: theme4 },
-  { name: 'mobile', src: theme6 },
+export const themeOptions: { name: ThemeType, src: string, platform: string }[] = [
+  { name: 'background', src: theme7, platform: 'size-16:9' },
+  { name: 'basic', src: theme1, platform: 'size-16:9' },
+  { name: 'modern', src: theme2, platform: 'size-16:9' },
+  { name: 'stylish', src: theme3, platform: 'size-16:9' },
+  { name: 'outline', src: theme5, platform: 'size-16:9' },
+  { name: 'preview', src: theme4, platform: 'size-16:9' },
+  { name: 'mobile', src: theme6, platform: 'size-16:9' },
   { name: 'wechat', src: theme8, platform: 'wechat' },
   { name: 'xiaohongshu', src: theme9, platform: 'xiaohongshu' },
   { name: 'douyin', src: theme10, platform: 'douyin' },
   { name: 'bilibili', src: theme11, platform: 'bilibili' },
-  { name: 'zhihu', src: theme12 },
+  { name: 'zhihu', src: theme12, platform: 'size-16:9' },
 ]
 
 export const orientationOptions: (Orientation | 'all')[] = [
