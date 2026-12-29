@@ -1,7 +1,6 @@
 export default {
   common: {
     howToUse: 'How to use',
-    star: 'dsxdh.com',
     language: 'Language',
   },
   home: {
@@ -37,9 +36,9 @@ export default {
     },
     tryItNow: 'It\'s Free! Try now',
     footer: {
-      copyright: 'Made with 💛 by <a href="https://dsxdh.com" class="font-semibold text-link underline underline-offset-4" target="_blank" rel="noreferrer">dsxdh.com</a>',
+      copyright: 'Made with 💛 by <a href="https://dyqn.com" class="font-semibold text-link underline underline-offset-4" target="_blank" rel="noreferrer">dyqn.com</a>',
     },
-    tweetText: 'type your thoughts here, Try https://dsxdh.com by @qiaodamao',
+    tweetText: 'type your thoughts here, Try https://dyqn.com',
   },
   faq: {
     title: 'Frequently Asked Questions',

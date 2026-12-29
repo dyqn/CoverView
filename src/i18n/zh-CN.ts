@@ -1,7 +1,6 @@
 export default {
   common: {
     howToUse: '如何使用',
-    star: '大师兄导航',
     language: '语言',
   },
   home: {
@@ -39,7 +38,7 @@ export default {
     footer: {
       copyright: '为爱发电 💛 <a href="https://dyqn.com" class="font-semibold text-link underline underline-offset-4" target="_blank" rel="noreferrer">多元青年</a>',
     },
-    tweetText: '在这里输入你的想法，试试 https://dsxdh.com by @qiaodamao',
+    tweetText: '在这里输入你的想法，试试 https://dyqn.com',
   },
   faq: {
     title: '常见问题',
@@ -66,7 +65,7 @@ export default {
       },
       {
         q: '想要支持/赞助这个项目吗？',
-        // a: 'If CoverView adds value in your life and you wish to support this project, you can sponsor me with <a class="font-semibold text-link underline underline-offset-4" href="https://dsxdh.com" rel="noreferrer" target="_blank">WeChat</a>/<a class="font-semibold text-link underline underline-offset-4" href="https://dsxdh.com" rel="noreferrer" target="_blank">Alipay</a> or <a class="font-semibold text-link underline underline-offset-4" href="https://dsxdh.com" rel="noreferrer" target="_blank">buy Rutik Wankhade a coffee</a>',
+        // a: 'If CoverView adds value in your life and you wish to support this project, you can sponsor me with <a class="font-semibold text-link underline underline-offset-4" href="https://dyqn.com" rel="noreferrer" target="_blank">WeChat</a>/<a class="font-semibold text-link underline underline-offset-4" href="https://dyqn.com" rel="noreferrer" target="_blank">Alipay</a> or <a class="font-semibold text-link underline underline-offset-4" href="https://dyqn.com" rel="noreferrer" target="_blank">buy Rutik Wankhade a coffee</a>',
         a: '如果 Coverview 为你的生活增添了价值，并且你希望支持这个项目，你可以通过 <a class="font-semibold text-link underline underline-offset-4" href="https://dyqn.com" rel="noreferrer" target="_blank">微信</a> / <a class="font-semibold text-link underline underline-offset-4" href="https://dyqn.com" rel="noreferrer" target="_blank">支付宝</a> 赞助我或者给 Rutik Wankhade <a class="font-semibold text-link underline underline-offset-4" href="https://dyqn.com" rel="noreferrer" target="_blank">买杯咖啡</a>。',
       },
     ],
